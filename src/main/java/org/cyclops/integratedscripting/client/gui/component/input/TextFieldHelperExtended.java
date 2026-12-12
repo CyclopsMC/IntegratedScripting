@@ -1,14 +1,11 @@
 package org.cyclops.integratedscripting.client.gui.component.input;
 
-import net.minecraft.client.gui.font.TextFieldHelper;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
-
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 /**
+ * A text field helper that notifies about selection and cursor changes.
  * @author rubensworks
  */
 public class TextFieldHelperExtended extends TextFieldHelper {
@@ -35,86 +32,58 @@ public class TextFieldHelperExtended extends TextFieldHelper {
         return value.substring(i, j);
     }
 
-    @Override
-    public boolean charTyped(CharacterEvent event) {
+    private void notifySelectionChange(Runnable action) {
         String selectedBefore = getSelected();
-        boolean ret = super.charTyped(event);
+        action.run();
         String selectedAfter = getSelected();
         if (!selectedBefore.equals(selectedAfter)) {
             this.setSelectionFn.accept(selectedAfter);
         }
-        return ret;
     }
 
     @Override
-    public boolean keyPressed(KeyEvent event) {
-        String selectedBefore = getSelected();
-        boolean ret = super.keyPressed(event);
-        String selectedAfter = getSelected();
-        if (!selectedBefore.equals(selectedAfter)) {
-            this.setSelectionFn.accept(selectedAfter);
-        }
-        return ret;
+    public void insertText(String text) {
+        notifySelectionChange(() -> super.insertText(text));
+    }
+
+    @Override
+    public void cut() {
+        notifySelectionChange(super::cut);
+    }
+
+    @Override
+    public void paste() {
+        notifySelectionChange(super::paste);
     }
 
     @Override
     public void selectAll() {
-        String selectedBefore = getSelected();
-        super.selectAll();
-        String selectedAfter = getSelected();
-        if (!selectedBefore.equals(selectedAfter)) {
-            this.setSelectionFn.accept(selectedAfter);
-        }
+        notifySelectionChange(super::selectAll);
     }
 
     @Override
-    public void setSelectionPos(int p_169101_) {
-        String selectedBefore = getSelected();
-        super.setSelectionPos(p_169101_);
-        String selectedAfter = getSelected();
-        if (!selectedBefore.equals(selectedAfter)) {
-            this.setSelectionFn.accept(selectedAfter);
-        }
+    public void setSelectionPos(int pos) {
+        notifySelectionChange(() -> super.setSelectionPos(pos));
     }
 
     @Override
-    public void setSelectionRange(int p_95148_, int p_95149_) {
-        String selectedBefore = getSelected();
-        super.setSelectionRange(p_95148_, p_95149_);
-        String selectedAfter = getSelected();
-        if (!selectedBefore.equals(selectedAfter)) {
-            this.setSelectionFn.accept(selectedAfter);
-        }
+    public void setSelectionRange(int cursorPos, int selectionPos) {
+        notifySelectionChange(() -> super.setSelectionRange(cursorPos, selectionPos));
     }
 
     @Override
-    public void moveBy(int p_232576_, boolean p_232577_, CursorStep p_232578_) {
-        String selectedBefore = getSelected();
-        super.moveBy(p_232576_, p_232577_, p_232578_);
-        String selectedAfter = getSelected();
-        if (!selectedBefore.equals(selectedAfter)) {
-            this.setSelectionFn.accept(selectedAfter);
-        }
+    public void moveBy(int direction, boolean keepSelection, CursorStep cursorStep) {
+        notifySelectionChange(() -> super.moveBy(direction, keepSelection, cursorStep));
     }
 
     @Override
-    public void removeFromCursor(int p_232573_, CursorStep p_232574_) {
-        String selectedBefore = getSelected();
-        super.removeFromCursor(p_232573_, p_232574_);
-        String selectedAfter = getSelected();
-        if (!selectedBefore.equals(selectedAfter)) {
-            this.setSelectionFn.accept(selectedAfter);
-        }
+    public void removeFromCursor(int direction, CursorStep cursorStep) {
+        notifySelectionChange(() -> super.removeFromCursor(direction, cursorStep));
     }
 
     @Override
-    public void setCursorPos(int p_95180_, boolean p_95181_) {
-        String selectedBefore = getSelected();
-        super.setCursorPos(p_95180_, p_95181_);
-        String selectedAfter = getSelected();
-        if (!selectedBefore.equals(selectedAfter)) {
-            this.setSelectionFn.accept(selectedAfter);
-        }
-        this.setCursorFn.accept(p_95180_);
+    public void setCursorPos(int pos, boolean keepSelection) {
+        notifySelectionChange(() -> super.setCursorPos(pos, keepSelection));
+        this.setCursorFn.accept(pos);
     }
 }

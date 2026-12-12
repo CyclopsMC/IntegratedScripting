@@ -1,7 +1,7 @@
 package org.cyclops.integratedscripting.block;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
 import org.cyclops.integratedscripting.IntegratedScripting;
@@ -18,7 +18,7 @@ public class BlockMendesiteConfig extends BlockConfigCommon<IModBase> {
                 IntegratedScripting._instance,
                 "mendesite",
                 (eConfig, properties) -> new Block(properties
-                        .sound(SoundType.SNOW)
+                        .sound(BlockSoundSets.SNOW)
                         .strength(1.5F)
                         .noOcclusion()),
                 getDefaultItemConstructor(IntegratedScripting._instance)

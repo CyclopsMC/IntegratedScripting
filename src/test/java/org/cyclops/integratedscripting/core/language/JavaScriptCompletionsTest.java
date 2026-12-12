@@ -14,8 +14,8 @@ import static org.hamcrest.MatcherAssert.assertThat;
 public class JavaScriptCompletionsTest {
 
     private static final Map<String, Component> SIGNATURES = Map.of(
-            "itemstackSize", Component.literal("(Item): Integer"),
-            "itemstackIsStackable", Component.literal("(Item): Boolean"),
+            "itemSize", Component.literal("(Item): Integer"),
+            "itemIsStackable", Component.literal("(Item): Boolean"),
             "integerMax", Component.literal("(Integer, Integer): Integer")
     );
 
@@ -27,15 +27,15 @@ public class JavaScriptCompletionsTest {
     public void testCompleteAll() {
         assertThat(complete("const a = idContext.ops."), equalTo(new ScriptCompletions(24, Lists.newArrayList(
                 new ScriptCompletions.Item("integerMax", Component.literal("(Integer, Integer): Integer")),
-                new ScriptCompletions.Item("itemstackIsStackable", Component.literal("(Item): Boolean")),
-                new ScriptCompletions.Item("itemstackSize", Component.literal("(Item): Integer"))
+                new ScriptCompletions.Item("itemIsStackable", Component.literal("(Item): Boolean")),
+                new ScriptCompletions.Item("itemSize", Component.literal("(Item): Integer"))
         ))));
     }
 
     @Test
     public void testCompletePrefixIgnoringCase() {
-        assertThat(complete("idContext.ops.ITEMSTACKs"), equalTo(new ScriptCompletions(14, Lists.newArrayList(
-                new ScriptCompletions.Item("itemstackSize", Component.literal("(Item): Integer"))
+        assertThat(complete("idContext.ops.ITEMs"), equalTo(new ScriptCompletions(14, Lists.newArrayList(
+                new ScriptCompletions.Item("itemSize", Component.literal("(Item): Integer"))
         ))));
     }
 
@@ -43,7 +43,7 @@ public class JavaScriptCompletionsTest {
     public void testCompleteNone() {
         assertThat(complete("const a = ops."), nullValue());
         assertThat(complete("idContext.ops.foo"), nullValue());
-        assertThat(complete("idContext.ops.itemstackSize"), nullValue());
+        assertThat(complete("idContext.ops.itemSize"), nullValue());
         assertThat(JavaScriptCompletions.complete("idContext.ops.itemstack", 18, SIGNATURES), nullValue());
     }
 
@@ -51,17 +51,17 @@ public class JavaScriptCompletionsTest {
     public void testSignatureHint() {
         String script = "const a = idContext.ops.integerMax(1, Math.max(2, 3), ";
         assertThat(JavaScriptCompletions.signatureHint(script, script.length(), SIGNATURES).getString(), equalTo("integerMax(Integer, Integer): Integer"));
-        String nested = "idContext.ops.integerMax(idContext.ops.itemstackSize(x";
-        assertThat(JavaScriptCompletions.signatureHint(nested, nested.length(), SIGNATURES).getString(), equalTo("itemstackSize(Item): Integer"));
+        String nested = "idContext.ops.integerMax(idContext.ops.itemSize(x";
+        assertThat(JavaScriptCompletions.signatureHint(nested, nested.length(), SIGNATURES).getString(), equalTo("itemSize(Item): Integer"));
     }
 
     @Test
     public void testSignatureHintNone() {
-        String closed = "idContext.ops.itemstackSize(x) + 1";
+        String closed = "idContext.ops.itemSize(x) + 1";
         assertThat(JavaScriptCompletions.signatureHint(closed, closed.length(), SIGNATURES), nullValue());
         String other = "foo(x";
         assertThat(JavaScriptCompletions.signatureHint(other, other.length(), SIGNATURES), nullValue());
-        String statement = "idContext.ops.itemstackSize(x;\nfoo(";
+        String statement = "idContext.ops.itemSize(x;\nfoo(";
         assertThat(JavaScriptCompletions.signatureHint(statement, statement.length(), SIGNATURES), nullValue());
     }
 
