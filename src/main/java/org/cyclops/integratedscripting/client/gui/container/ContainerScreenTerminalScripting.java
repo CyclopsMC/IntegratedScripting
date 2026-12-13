@@ -406,7 +406,7 @@ public class ContainerScreenTerminalScripting extends ContainerScreenExtended<Co
     }
 
     @Override
-    protected void drawCurrentScreen(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    protected void drawCurrentScreen(GuiGraphicsExtractor guiGraphics) {
         if (focusMode) {
             // Only show the editor, without the container contents
             guiGraphics.fill(textArea.getX() - 2, textArea.getY() - 2, textArea.getX() + textArea.getWidth() + 2, textArea.getY() + textArea.getHeight() + 2, IModHelpers.get().getBaseHelpers().RGBAToInt(85, 85, 85, 255));
@@ -416,40 +416,35 @@ public class ContainerScreenTerminalScripting extends ContainerScreenExtended<Co
                 guiGraphics.text(font, path.toString(), getFocusMargin(), getFocusMargin() - 11, ARGB.opaque(16777215));
             }
             for (Renderable renderable : this.renderables) {
-                renderable.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+                renderable.extractRenderState(guiGraphics);
             }
             guiGraphics.nextStratum();
             textArea.extractPopups(guiGraphics);
         } else {
-            super.drawCurrentScreen(guiGraphics, mouseX, mouseY, partialTicks);
+            super.drawCurrentScreen(guiGraphics);
         }
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractContents(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        super.extractContents(guiGraphics);
         guiGraphics.nextStratum();
         textArea.extractPopups(guiGraphics);
     }
 
     @Override
-    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int x, int y) {
-        // Slots are hidden in focus mode
-        if (!focusMode) {
-            super.extractTooltip(guiGraphics, x, y);
-        }
-    }
-
-    @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTicks = guiGraphics.partialTicks();
         // Only the editor is shown in focus mode
         if (focusMode) {
             this.extractTransparentBackground(guiGraphics);
             return;
         }
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
-        fieldDisk.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-        scrollBar.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        super.extractBackground(guiGraphics);
+        fieldDisk.extractRenderState(guiGraphics);
+        scrollBar.extractRenderState(guiGraphics);
 
         if (!this.getMenu().getAvailableDisks().isEmpty()) {
             this.renderScriptPaths(guiGraphics, mouseX, mouseY, partialTicks);
@@ -581,7 +576,9 @@ public class ContainerScreenTerminalScripting extends ContainerScreenExtended<Co
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         // Shorten the title if it would overlap with the toolbar, as translations can be long
         Component title = this.title;
         int maxTitleWidth = this.toolbarLeft - this.leftPos - this.titleLabelX - 1;
@@ -790,7 +787,7 @@ public class ContainerScreenTerminalScripting extends ContainerScreenExtended<Co
     }
 
     protected void playButtonClickSound() {
-        this.getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        this.getMinecraft().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
     }
 
     public void setFirstRow(int firstRow) {

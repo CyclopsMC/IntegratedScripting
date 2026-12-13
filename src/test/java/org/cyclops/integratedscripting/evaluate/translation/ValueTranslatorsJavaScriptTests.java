@@ -528,7 +528,7 @@ public class ValueTranslatorsJavaScriptTests {
         Value ops = CTX.getBindings("js").getMember("idContext").getMember("ops");
 
         assertThat(
-                ops.invokeMember("itemstackSize", ValueTranslators.REGISTRY.translateToGraal(CTX, ValueObjectTypeItemStack.ValueItemStack.of(new ItemStack(Items.ARROW, 10)), EF, VDC)).asInt(),
+                ops.invokeMember("itemSize", ValueTranslators.REGISTRY.translateToGraal(CTX, ValueObjectTypeItemStack.ValueItemStack.of(new ItemStack(Items.ARROW, 10)), EF, VDC)).asInt(),
                 equalTo(10)
         );
 
@@ -541,7 +541,7 @@ public class ValueTranslatorsJavaScriptTests {
         );
 
         assertThat(
-                ops.invokeMember("fluidstackAmount", ValueTranslators.REGISTRY.translateToGraal(CTX, ValueObjectTypeFluidStack.ValueFluidStack.of(new FluidStack(Fluids.WATER, 1000)), EF, VDC)).asInt(),
+                ops.invokeMember("fluidAmount", ValueTranslators.REGISTRY.translateToGraal(CTX, ValueObjectTypeFluidStack.ValueFluidStack.of(new FluidStack(Fluids.WATER, 1000)), EF, VDC)).asInt(),
                 equalTo(1000)
         );
     }

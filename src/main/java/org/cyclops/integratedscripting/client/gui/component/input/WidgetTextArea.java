@@ -10,7 +10,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.font.TextFieldHelper;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.components.MultilineTextField;
@@ -18,7 +17,7 @@ import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.InputQuirks;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -26,7 +25,6 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import net.minecraft.util.ARGB;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.mutable.MutableBoolean;
@@ -164,7 +162,7 @@ public class WidgetTextArea extends EditBox implements GuiEventListener {
             }
 
             @Override
-            public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+            public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
                 // Only show scrollbar if needed, and draw a narrower handle than the vanilla scroller to leave more room for text
                 if (this.needsScrollBars()) {
                     int x = this.getX();
@@ -531,7 +529,7 @@ public class WidgetTextArea extends EditBox implements GuiEventListener {
     public boolean mouseScrolled(double mouseX, double mouseY, double mouseZ, double scroll) {
         // Move through the completions when scrolling on them
         if (scroll != 0 && this.getCompletionRowAt(mouseX, mouseY) >= 0) {
-            this.completionIndex = Mth.clamp(this.completionIndex - (int) Math.signum(scroll), 0, this.completions.items().size() - 1);
+            this.completionIndex = Math.max(0, Math.min(this.completionIndex - (int) Math.signum(scroll), this.completions.items().size() - 1));
             return true;
         }
         if (this.scrollBar != null && mouseX >= this.getX() && mouseX < this.getX() + this.width
@@ -717,7 +715,7 @@ public class WidgetTextArea extends EditBox implements GuiEventListener {
     }
 
     private boolean textFieldKeyPressed(int p_98153_, int p_98154_, int p_98155_) {
-        KeyEvent event = new KeyEvent(p_98153_, p_98154_, p_98155_);
+        KeyEvent event = new KeyEvent(p_98153_, p_98154_, p_98155_, false);
         boolean select = event.hasShiftDown();
         if (Keys.matches(Keys.COMMENT, p_98153_, p_98154_, p_98155_)) {
             this.setState(TextEditing.toggleComment(this.getState()));
@@ -862,7 +860,9 @@ public class WidgetTextArea extends EditBox implements GuiEventListener {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         // Determine lines to show
         DisplayCache displayCache = this.getDisplayCache();
         List<LineInfo> lines = Arrays.asList(displayCache.lines);
@@ -956,7 +956,7 @@ public class WidgetTextArea extends EditBox implements GuiEventListener {
                 }
             }
 
-            this.scrollBar.extractRenderState(guiGraphics, getX(), getY(), partialTicks);
+            this.scrollBar.extractRenderState(guiGraphics);
         }
     }
 
@@ -1149,7 +1149,7 @@ public class WidgetTextArea extends EditBox implements GuiEventListener {
             int k = i + rect2i.getWidth();
             int l = j + rect2i.getHeight();
             // Dimmer when not focused
-            guiGraphics.fill(RenderPipelines.GUI_TEXT_HIGHLIGHT, i, j, k, l, this.isFocused() ? 0xFF0000FF : 0xFF000064);
+            guiGraphics.fill(GuiPipeline.TEXT_HIGHLIGHT, i, j, k, l, this.isFocused() ? 0xFF0000FF : 0xFF000064);
         }
     }
 

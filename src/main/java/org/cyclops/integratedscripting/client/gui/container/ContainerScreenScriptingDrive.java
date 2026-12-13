@@ -30,7 +30,9 @@ public class ContainerScreenScriptingDrive extends ContainerScreenExtended<Conta
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int x, int y) {
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        int x = guiGraphics.mouseX();
+        int y = guiGraphics.mouseY();
         // super.drawGuiContainerForegroundLayer(matrixStack, x, y);
         guiGraphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY, ARGB.opaque(4210752), false);
     }

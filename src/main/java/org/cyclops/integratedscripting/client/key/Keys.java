@@ -46,7 +46,7 @@ public class Keys {
      * so that for example Ctrl+Shift+Z does not trigger a Ctrl+Z mapping.
      */
     public static boolean matches(KeyMapping keyMapping, int key, int keycode, int modifiers) {
-        if (keyMapping.isUnbound() || !keyMapping.getKey().equals(InputConstants.getKey(new KeyEvent(key, keycode, modifiers)))) {
+        if (keyMapping.isUnbound() || !keyMapping.getKey().equals(InputConstants.getKey(new KeyEvent(key, keycode, modifiers, false)))) {
             return false;
         }
         // Each modifier has a bit for its left and its right key

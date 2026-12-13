@@ -4,6 +4,7 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.nbt.ByteArrayTag;
@@ -45,7 +46,7 @@ function testFunction(a, b, c, d, e, f) {
     console.log(typeof d);
     console.log(JSON.stringify(e));
     console.log(Object.keys(idContext.ops));
-    console.log(idContext.ops.itemstackStackable(e));
+    console.log(idContext.ops.itemIsStackable(e));
     console.log(f.block().isPlantable());
     console.log(f.block().stepSound());
     return 10;
@@ -93,7 +94,7 @@ function testFunction(a, b, c, d, e, f) {
 
     public static LiteralArgumentBuilder<CommandSourceStack> make() {
         return Commands.literal("testscript")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .executes(new CommandTestScript());
     }
 

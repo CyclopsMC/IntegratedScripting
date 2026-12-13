@@ -1,6 +1,6 @@
 package org.cyclops.integratedscripting.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import org.cyclops.cyclopscore.config.extendedconfig.BlockConfigCommon;
 import org.cyclops.cyclopscore.init.IModBase;
 import org.cyclops.integratedscripting.IntegratedScripting;
@@ -17,7 +17,7 @@ public class BlockScriptingDriveConfig extends BlockConfigCommon<IModBase> {
                 "scripting_drive",
                 (eConfig, properties) -> new BlockScriptingDrive(properties
                         .strength(2.0F, 5.0F)
-                        .sound(SoundType.METAL)),
+                        .sound(BlockSoundSets.METAL)),
                 getDefaultItemConstructor(IntegratedScripting._instance)
         );
     }

@@ -26,10 +26,10 @@ public class ContainerScriptingDrive extends InventoryContainer {
     }
 
     @Override
-    public Slot createNewSlot(Container inventory, int index, int row, int column) {
+    protected Slot createNewSlot(Container inventory, int index, int x, int y, Slot.Section section) {
         if(inventory instanceof Inventory) {
-            return super.createNewSlot(inventory, index, row, column);
+            return super.createNewSlot(inventory, index, x, y, section);
         }
-        return new SlotSingleItem(inventory, index, row, column, RegistryEntries.ITEM_SCRIPTING_DISK.get());
+        return new SlotSingleItem(inventory, index, x, y, section, RegistryEntries.ITEM_SCRIPTING_DISK.get());
     }
 }

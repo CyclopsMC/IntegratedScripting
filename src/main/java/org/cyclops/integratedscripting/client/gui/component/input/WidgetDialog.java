@@ -11,7 +11,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -85,21 +85,24 @@ public class WidgetDialog extends AbstractWidget implements GuiEventListener {
         guiGraphics.fill(0, 0, parent.width, parent.height, IModHelpers.get().getBaseHelpers().RGBAToInt(50, 50, 50, 100));
 
         // Draw dialog texture
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getX(), getY(), 0, 0, WIDTH, HEIGHT, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, getX(), getY(), 0, 0, WIDTH, HEIGHT, 256, 256);
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partialTicks = guiGraphics.partialTicks();
         drawBackground(guiGraphics, mouseX, mouseY, partialTicks);
 
-        this.buttonConfirm.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-        this.buttonCancel.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        this.buttonConfirm.extractRenderState(guiGraphics);
+        this.buttonCancel.extractRenderState(guiGraphics);
 
         guiGraphics.centeredText(font, title, this.getX() + this.width / 2, this.getY() + 4, ARGB.opaque(16777215));
         FormattedCharSequence formattedcharsequence = message.getVisualOrderText();
         guiGraphics.text(font, message, (this.getX() + this.width / 2 - font.width(formattedcharsequence) / 2), (this.getY() + (this.input != null ? 19 : 25)), ARGB.opaque(4210752), false);
         if (this.input != null) {
-            this.input.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            this.input.extractRenderState(guiGraphics);
         }
         if (this.warning != null) {
             // Scaled down to fit between the input and the buttons, and further for long translations

@@ -127,10 +127,10 @@ const isOdd = (value) => value % 2 !== 0;</appendix>
             <paragraph>info_book.integratedscripting.writing.globals.text3</paragraph>
             <paragraph>info_book.integratedscripting.writing.globals.text4</paragraph>
             <appendix type="textfield" scale="0.8">function filterItem(item) {
-  return idContext.ops.itemstackIsStackable(item) &amp;&amp; idContext.ops.itemstackSize(item) >= 16;
+  return idContext.ops.itemIsStackable(item) &amp;&amp; idContext.ops.itemSize(item) >= 16;
 }</appendix>
-            <appendix type="textfield" scale="0.8">const isStackable = idContext.ops.itemstackIsStackable;
-const size = idContext.ops.itemstackSize;
+            <appendix type="textfield" scale="0.8">const isStackable = idContext.ops.itemIsStackable;
+const size = idContext.ops.itemSize;
 function filterItemCompact(item) {
   return isStackable(item) &amp;&amp; size(item) >= 16;
 }</appendix>

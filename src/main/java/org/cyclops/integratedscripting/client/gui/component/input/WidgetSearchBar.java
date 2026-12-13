@@ -118,18 +118,18 @@ public class WidgetSearchBar extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         guiGraphics.fill(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height, IModHelpers.get().getBaseHelpers().RGBAToInt(60, 60, 60, 255));
         guiGraphics.text(this.font, this.label, this.getX() + 3, this.getY() + 2, COLOR_TEXT, false);
-        this.input.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        this.input.extractRenderState(guiGraphics);
         if (!this.lineMode) {
             int statusRight = this.buttonPrevious.getX() - 2;
             guiGraphics.text(this.font, this.status, statusRight - this.font.width(this.status), this.getY() + 2,
                     this.error ? COLOR_ERROR : COLOR_TEXT, false);
-            this.buttonPrevious.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
-            this.buttonNext.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            this.buttonPrevious.extractRenderState(guiGraphics);
+            this.buttonNext.extractRenderState(guiGraphics);
         }
-        this.buttonClose.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        this.buttonClose.extractRenderState(guiGraphics);
     }
 
     @Override
